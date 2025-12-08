@@ -27,7 +27,7 @@ export function useCurrentUserRole() {
 
   return {
     profile,
-    role: profile?.role ?? "staff",
+    role: profile?.role ?? "staff", // default if no profile/role
     loading,
   };
 }

@@ -9,10 +9,9 @@ export default function AdminPage() {
     <RoleGate allowedRoles={["admin"]}>
       <div className="space-y-4">
         <PageHeader
-          title="Admin Settings"
-          description="Manage system users and permissions"
+          title="Admin"
+          description="Manage staff roles and account status for MPG CareCloud."
         />
-
         <RoleManager />
       </div>
     </RoleGate>
