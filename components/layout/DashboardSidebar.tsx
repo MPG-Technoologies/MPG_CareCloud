@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useCurrentUserRole } from "@/lib/supabase/useCurrentUserRole";
 
 function NavLink({
   href,
@@ -30,6 +31,8 @@ function NavLink({
 }
 
 export function DashboardSidebar() {
+  const { role } = useCurrentUserRole();
+
   return (
     <aside className="hidden md:flex w-56 flex-col border-r border-slate-200 bg-white">
       <div className="h-14 flex items-center px-4 border-b border-slate-200">
@@ -37,16 +40,23 @@ export function DashboardSidebar() {
           MPG CareCloud
         </span>
       </div>
+
       <nav className="flex-1 p-3 space-y-1">
         <NavLink href="/dashboard" label="Overview" />
         <NavLink href="/dashboard/patients" label="Patients" />
         <NavLink href="/dashboard/appointments" label="Appointments" />
-        <NavLink href="/dashboard/admissions" label="Admissions" />
-        <NavLink href="/dashboard/lab" label="Lab" />
         <NavLink href="/dashboard/pharmacy" label="Pharmacy" />
-        <NavLink href="/dashboard/rooms" label="Rooms & beds" />
-        <NavLink href="/dashboard/admin" label="Admin" />
+        <NavLink href="/dashboard/admissions" label="Admissions" />
+        <NavLink href="/dashboard/lab" label="Laboratory" />
+        <NavLink href="/dashboard/billing" label="Billing" />
+
+        {role === "admin" && (
+          <div className="pt-2 mt-2 border-t border-slate-200">
+            <NavLink href="/dashboard/admin" label="Admin" />
+          </div>
+        )}
       </nav>
+
       <div className="px-3 pb-3 text-[11px] text-slate-400">
         v0.1 · MVP
       </div>

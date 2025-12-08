@@ -1,10 +1,17 @@
+"use client";
+
+import { PageHeader } from "@/components/ui/page-header";
+import { DashboardOverview } from "@/components/features/dashboard/DashboardOverview";
+
 export default function DashboardPage() {
   return (
-    <div>
-      <h1 className="text-2xl font-semibold mb-2">Dashboard</h1>
-      <p className="text-slate-600">
-        Login succeeded and routing is working. This is the MPG CareCloud dashboard placeholder.
-      </p>
+    <div className="space-y-4">
+      <PageHeader
+        title="Hospital overview"
+        description="Key activity across patients, appointments, admissions, and billing."
+      />
+
+      <DashboardOverview />
     </div>
   );
 }
