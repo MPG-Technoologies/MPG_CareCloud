@@ -2,47 +2,35 @@
 
 import { useState } from "react";
 import { PageHeader } from "@/components/ui/page-header";
+import { RoleGate } from "@/components/auth/RoleGate";
 import { MedicationForm } from "@/components/features/pharmacy/MedicationForm";
 import { MedicationList } from "@/components/features/pharmacy/MedicationList";
-import { useCurrentUserRole } from "@/lib/supabase/useCurrentUserRole";
+import { LowStockList } from "@/components/features/pharmacy/LowStockList";
+import { StockMovementsList } from "@/components/features/pharmacy/StockMovementsList";
 
 export default function PharmacyPage() {
-  const [refreshKey, setRefreshKey] = useState(0);
-  const { role, loading } = useCurrentUserRole();
-
-  if (loading) {
-    return (
-      <div className="p-4 text-sm text-slate-500">
-        Checking access...
-      </div>
-    );
-  }
-
-  if (!["admin", "pharmacy"].includes(role)) {
-    return (
-      <div className="p-4 space-y-4">
-        <PageHeader
-          title="Pharmacy"
-          description="Medication master list and stock management."
-        />
-        <p className="text-sm text-red-600">
-          You do not have permission to access Pharmacy. (Your role: {role})
-        </p>
-      </div>
-    );
-  }
+  const [reloadKey, setReloadKey] = useState(0);
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Pharmacy"
-        description="Manage medications, inventory and stock movements."
-      />
+    <RoleGate allowedRoles={["admin", "staff", "pharmacist"]}>
+      <div className="space-y-4">
+        <PageHeader
+          title="Pharmacy"
+          description="Manage medications, inventory, and dispensing."
+        />
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <MedicationForm onCreated={() => setRefreshKey((k) => k + 1)} />
-        <MedicationList refreshKey={refreshKey} />
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="space-y-4">
+            <MedicationForm onCreated={() => setReloadKey((k) => k + 1)} />
+            <LowStockList />
+          </div>
+
+          <div className="space-y-4">
+            <MedicationList reloadKey={reloadKey} />
+            <StockMovementsList />
+          </div>
+        </div>
       </div>
-    </div>
+    </RoleGate>
   );
 }
